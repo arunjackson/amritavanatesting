@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amritavana — Herbs | Permaculture | Wellness</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --moss: #2d4a2d;
+      --sage: #6b8f5e;
+      --parchment: #f5f0e8;
+      --cream: #faf7f0;
+      --earth: #7a5c3f;
+      --gold: #c4a45a;
+      --charcoal: #1a1a1a;
+      --soft: #8a9e7e;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--cream);
+      color: var(--charcoal);
+      font-family: 'Jost', sans-serif;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.4rem 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(250,247,240,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(107,143,94,0.15);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      letter-spacing: 0.12em; color: var(--moss);
+      text-decoration: none;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .logo-placeholder {
+      width: 32px; height: 32px;
+      background: var(--gold);
+      border-radius: 50%;
+      display: inline-block;
+      opacity: 0.8;
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: var(--moss);
+      font-size: 0.75rem; letter-spacing: 0.18em; text-transform: uppercase;
+      font-weight: 400; transition: color 0.3s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .shop-nav-btn {
+      background: var(--gold);
+      padding: 0.6rem 1.5rem;
+      border-radius: 30px;
+      color: var(--moss) !important;
+      font-weight: 500 !important;
+    }
+    .shop-nav-btn:hover {
+      background: var(--moss);
+      color: var(--gold) !important;
+    }
+
+    /* ── HERO (preserved) ── */
+    #hero {
+      min-height: 100vh;
+      display: grid; place-items: center;
+      position: relative; overflow: hidden;
+      background: var(--moss);
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 20% 70%, rgba(107,143,94,0.35) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 80% at 80% 30%, rgba(196,164,90,0.12) 0%, transparent 55%),
+        linear-gradient(160deg, #1a2e1a 0%, #2d4a2d 45%, #3a5c3a 100%);
+    }
+    .hero-texture {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .hero-leaf-left {
+      position: absolute; left: -60px; bottom: 10%;
+      width: 400px; opacity: 0.07;
+      font-size: 28rem; line-height: 1;
+      user-select: none; color: #fff;
+    }
+    .hero-leaf-right {
+      position: absolute; right: -40px; top: 5%;
+      width: 300px; opacity: 0.06;
+      font-size: 22rem; line-height: 1;
+      user-select: none; color: #fff;
+      transform: scaleX(-1) rotate(20deg);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      text-align: center; padding: 2rem;
+      animation: heroFade 1.4s ease both;
+    }
+    @keyframes heroFade {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .hero-eyebrow {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.4rem; font-weight: 400;
+      animation: heroFade 1.4s 0.2s ease both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(4.5rem, 10vw, 9rem);
+      font-weight: 300; color: var(--parchment);
+      letter-spacing: 0.06em; line-height: 0.95;
+      animation: heroFade 1.4s 0.3s ease both;
+    }
+    .hero-subtitle {
+      font-family: 'Jost', sans-serif;
+      font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: rgba(245,240,232,0.55); margin-top: 1.4rem;
+      animation: heroFade 1.4s 0.4s ease both;
+    }
+    .hero-divider {
+      width: 60px; height: 1px; background: var(--gold);
+      margin: 2rem auto; opacity: 0.7;
+      animation: heroFade 1.4s 0.5s ease both;
+    }
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-style: italic; font-weight: 300;
+      color: rgba(245,240,232,0.7);
+      animation: heroFade 1.4s 0.6s ease both;
+    }
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; left: 50%;
+      transform: translateX(-50%);
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      color: rgba(245,240,232,0.4); font-size: 0.65rem;
+      letter-spacing: 0.2em; text-transform: uppercase;
+      animation: heroFade 2s 1s ease both;
+    }
+    .scroll-line {
+      width: 1px; height: 40px;
+      background: linear-gradient(to bottom, rgba(196,164,90,0.6), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%,100% { transform: scaleY(1); opacity:0.6; }
+      50% { transform: scaleY(0.5); opacity:0.2; }
+    }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: 7rem 3rem; }
+    .section-label {
+      font-size: 0.65rem; letter-spacing: 0.35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1rem; font-weight: 400;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.5rem, 5vw, 4.2rem); font-weight: 300;
+      color: var(--moss); line-height: 1.1;
+    }
+    .section-body {
+      font-size: 0.95rem; line-height: 1.9; color: #555;
+      max-width: 560px;
+    }
+
+    /* ── IMAGE CARDS (new) ── */
+    #explore-cards {
+      background: var(--cream);
+      padding: 5rem 3rem 2rem 3rem;
+    }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .explore-card {
+      background: var(--parchment);
+      border-radius: 4px; overflow: hidden;
+      box-shadow: 0 4px 20px rgba(45,74,45,0.08);
+      transition: transform 0.4s, box-shadow 0.4s;
+      cursor: pointer;
+      text-decoration: none; color: inherit;
+      display: block;
+      position: relative;
+    }
+    .explore-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(45,74,45,0.2);
+    }
+    .card-image {
+      height: 220px; background-size: cover; background-position: center;
+      position: relative;
+    }
+    .card-image::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(45,74,45,0.4), transparent);
+    }
+    .card-content {
+      padding: 2rem;
+      position: relative;
+    }
+    .card-tag {
+      font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 0.5rem;
+    }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem; color: var(--moss); margin-bottom: 0.5rem;
+    }
+    .card-desc {
+      font-size: 0.85rem; color: #666; margin-bottom: 1.5rem;
+      line-height: 1.6;
+    }
+    .card-link {
+      font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500;
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .card-link span { font-size: 1.2rem; transition: transform 0.3s; }
+    .explore-card:hover .card-link span { transform: translateX(5px); }
+
+    /* ── PILLARS (existing style) ── */
+    #pillars {
+      background: var(--cream);
+      max-width: 1200px; margin: 0 auto;
+      padding: 5rem 3rem;
+    }
+    .pillars-header { text-align: center; margin-bottom: 4rem; }
+    .pillars-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+    }
+    .pillar {
+      background: var(--parchment);
+      padding: 3rem 2.5rem; position: relative; overflow: hidden;
+      transition: transform 0.4s, box-shadow 0.4s;
+    }
+    .pillar:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(45,74,45,0.12); }
+    .pillar::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 100%; height: 3px; background: var(--gold);
+      transform: scaleX(0); transform-origin: left; transition: transform 0.4s;
+    }
+    .pillar:hover::after { transform: scaleX(1); }
+    .pillar-icon { font-size: 2.2rem; margin-bottom: 1.5rem; display: block; }
+    .pillar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; font-weight: 400; color: var(--moss);
+      margin-bottom: 0.5rem;
+    }
+    .pillar-tag {
+      font-size: 0.65rem; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 2rem; display: block;
+    }
+    .pillar-items { list-style: none; }
+    .pillar-items li {
+      padding: 0.55rem 0; border-bottom: 1px solid rgba(107,143,94,0.15);
+      font-size: 0.88rem; color: #555; letter-spacing: 0.03em;
+    }
+    .pillar-items li:last-child { border-bottom: none; }
+    .pillar-items li::before {
+      content: '—'; margin-right: 0.7rem; color: var(--sage); font-size: 0.75rem;
+    }
+
+    /* ── SCHOOL SECTION (full curriculum) ── */
+    #school-section {
+      background: var(--parchment);
+    }
+    .garden-stats {
+      display: flex; gap: 3rem; margin: 2rem 0 3rem;
+      background: var(--cream); padding: 2rem; border-left: 4px solid var(--gold);
+    }
+    .stat-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem; color: var(--moss); line-height: 1;
+    }
+    .curriculum-two-col {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin: 3rem 0;
+    }
+    .curriculum-block {
+      background: var(--cream); padding: 2rem; border-top: 2px solid var(--sage);
+    }
+    .block-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; color: var(--moss); margin-bottom: 1rem;
+    }
+    .block-sub {
+      font-size: 0.7rem; letter-spacing: 0.2em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 1rem;
+    }
+    .project-box {
+      background: var(--moss); color: var(--parchment); padding: 2rem;
+      margin: 2rem 0; border-radius: 4px;
+    }
+    .school-contact-form {
+      background: var(--cream); padding: 2rem; margin-top: 2rem;
+    }
+
+    /* ── RESIDENCY SECTION ── */
+    #residency-section {
+      background: var(--cream);
+    }
+    .offer-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; margin: 3rem 0;
+    }
+    .offer-item {
+      background: var(--parchment); padding: 2rem; border-bottom: 2px solid var(--sage);
+    }
+    .offer-item h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--moss); margin-bottom: 1rem;
+    }
+
+    /* ── CORPORATE SECTION ── */
+    #corporate-section {
+      background: var(--parchment);
+    }
+    .offerings-grid {
+      display: grid; grid-template-columns: repeat(2,1fr); gap: 2rem; margin: 3rem 0;
+    }
+    .offering {
+      background: var(--cream); padding: 2rem; border-radius: 4px;
+    }
+    .offering h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: var(--moss); margin-bottom: 0.5rem;
+    }
+
+    /* ── SHOP SECTION (WhatsApp catalog) ── */
+    #shop-section {
+      background: var(--cream);
+    }
+    .products-grid {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin: 4rem 0;
+    }
+    .product-card {
+      background: var(--parchment); padding: 2rem 2rem 2.5rem;
+      text-align: center; border-radius: 4px;
+      transition: transform 0.3s;
+    }
+    .product-card:hover { transform: translateY(-5px); }
+    .product-icon {
+      font-size: 3rem; margin-bottom: 1rem;
+    }
+    .product-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; color: var(--moss); margin-bottom: 0.5rem;
+    }
+    .product-price {
+      color: var(--gold); font-size: 1.2rem; margin: 1rem 0;
+    }
+    .whatsapp-btn {
+      display: inline-block; background: #25D366; color: white;
+      text-decoration: none; padding: 0.8rem 1.5rem; border-radius: 40px;
+      font-size: 0.8rem; letter-spacing: 0.1em; transition: opacity 0.3s;
+      border: none; cursor: pointer;
+    }
+    .whatsapp-btn:hover { opacity: 0.9; }
+
+    /* ── LIVING LAB (preserved) ── */
+    #lab {
+      background: var(--moss);
+      position: relative; overflow: hidden;
+      padding: 0;
+    }
+    .lab-inner {
+      display: grid; grid-template-columns: 1fr 1fr; min-height: 600px;
+    }
+    .lab-visual {
+      position: relative; background: #1a2e1a;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .lab-pattern {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 30% 60%, rgba(107,143,94,0.5) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(196,164,90,0.2) 0%, transparent 40%);
+    }
+    .lab-num-grid {
+      position: relative; z-index: 2;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 1px;
+      width: 100%; height: 100%;
+    }
+    .lab-stat {
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 3rem 2rem; border: 1px solid rgba(255,255,255,0.05);
+      text-align: center;
+      transition: background 0.3s;
+    }
+    .lab-stat:hover { background: rgba(107,143,94,0.15); }
+    .lab-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3.5rem; font-weight: 300; color: var(--gold);
+      line-height: 1;
+    }
+    .lab-stat-unit {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.7; margin-bottom: 0.5rem;
+    }
+    .lab-stat-label {
+      font-size: 0.78rem; color: rgba(245,240,232,0.6);
+      letter-spacing: 0.08em; margin-top: 0.4rem;
+    }
+    .lab-content {
+      padding: 5rem 4rem; display: flex; flex-direction: column; justify-content: center;
+    }
+    .lab-content .section-label { color: var(--sage); }
+    .lab-content .section-title { color: var(--parchment); }
+    .lab-content .section-body { color: rgba(245,240,232,0.6); margin-top: 1.5rem; }
+    .lab-cta {
+      display: inline-block; margin-top: 2.5rem;
+      padding: 0.9rem 2.4rem; background: var(--gold);
+      color: var(--moss); text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: background 0.3s; font-weight: 500;
+    }
+    .lab-cta:hover { background: var(--parchment); }
+
+    /* ── VISION (preserved) ── */
+    #vision {
+      background: var(--parchment);
+      text-align: center; padding: 9rem 3rem;
+      position: relative; overflow: hidden;
+    }
+    .vision-bg-text {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20rem; font-weight: 600; color: rgba(45,74,45,0.03);
+      white-space: nowrap; user-select: none; pointer-events: none;
+      letter-spacing: 0.05em;
+    }
+    .vision-inner { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+    .vision-quote {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.2rem, 5vw, 4rem); font-weight: 300;
+      color: var(--moss); line-height: 1.25; margin-bottom: 3.5rem;
+      font-style: italic;
+    }
+    .vision-pillars {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 2rem;
+      margin-top: 4rem;
+    }
+    .vision-pillar {
+      padding: 2.5rem 1.5rem; background: var(--cream);
+      border-top: 2px solid var(--sage);
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .vision-pillar:hover { border-color: var(--gold); transform: translateY(-4px); }
+    .vision-pillar-icon { font-size: 1.8rem; margin-bottom: 1rem; }
+    .vision-pillar-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; color: var(--moss); font-weight: 400;
+      margin-bottom: 0.6rem;
+    }
+    .vision-pillar-text { font-size: 0.82rem; color: #777; line-height: 1.7; }
+
+    /* ── CONTACT (preserved) ── */
+    #contact {
+      background: var(--moss);
+      padding: 7rem 3rem;
+    }
+    .contact-wrap {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    }
+    .contact-left .section-title { color: var(--parchment); }
+    .contact-left .section-label { color: var(--sage); }
+    .contact-left .section-body { color: rgba(245,240,232,0.6); margin-top: 1.5rem; }
+    .contact-visit {
+      display: inline-block; margin-top: 2rem;
+      padding: 0.9rem 2.4rem; border: 1px solid var(--gold);
+      color: var(--gold); text-decoration: none;
+      font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: all 0.3s;
+    }
+    .contact-visit:hover { background: var(--gold); color: var(--moss); }
+    .contact-location {
+      margin-top: 2.5rem; padding-top: 2rem;
+      border-top: 1px solid rgba(107,143,94,0.3);
+      font-size: 0.85rem; color: rgba(245,240,232,0.5);
+    }
+    .contact-location strong { color: var(--gold); display: block; margin-bottom: 0.3rem; font-weight: 400; }
+    .contact-map {
+      background: rgba(26,46,26,0.7); height: 200px; margin-top: 1rem;
+      display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(107,143,94,0.2);
+      font-size: 0.75rem; color: rgba(245,240,232,0.3);
+      letter-spacing: 0.1em;
+      position: relative; overflow: hidden;
+    }
+    .map-pin {
+      position: absolute; width: 14px; height: 14px;
+      background: var(--gold); border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg) translate(-50%,-50%);
+      top: 50%; left: 50%;
+      box-shadow: 0 0 0 4px rgba(196,164,90,0.3);
+    }
+
+    form { display: flex; flex-direction: column; gap: 1.2rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group label {
+      font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+      color: rgba(245,240,232,0.45);
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(107,143,94,0.3);
+      color: var(--parchment); padding: 0.85rem 1rem;
+      font-family: 'Jost', sans-serif; font-size: 0.88rem; font-weight: 300;
+      outline: none; transition: border-color 0.3s;
+    }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+      border-color: var(--gold);
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder {
+      color: rgba(245,240,232,0.2);
+    }
+    .form-group select option { background: var(--moss); color: var(--parchment); }
+    .form-group textarea { resize: none; min-height: 120px; }
+    .form-submit {
+      background: var(--gold); color: var(--moss);
+      border: none; padding: 1rem 2.5rem;
+      font-family: 'Jost', sans-serif; font-size: 0.72rem;
+      letter-spacing: 0.25em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.3s; font-weight: 500;
+      align-self: flex-start;
+    }
+    .form-submit:hover { background: var(--parchment); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0f1f0f; padding: 3rem;
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 1rem;
+    }
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.3rem; color: rgba(245,240,232,0.6);
+      letter-spacing: 0.1em;
+    }
+    .footer-tagline {
+      font-size: 0.7rem; color: rgba(245,240,232,0.25);
+      letter-spacing: 0.15em;
+    }
+    .footer-links { display: flex; gap: 2rem; list-style: none; }
+    .footer-links a {
+      font-size: 0.7rem; color: rgba(245,240,232,0.3);
+      text-decoration: none; letter-spacing: 0.12em; text-transform: uppercase;
+      transition: color 0.3s;
+    }
+    .footer-links a:hover { color: var(--gold); }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity: 0; transform: translateY(30px);
+      transition: opacity 0.8s ease, transform 0.8s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (max-width: 900px) {
+      .cards-grid { grid-template-columns: 1fr; }
+      .pillars-grid { grid-template-columns: 1fr; }
+      .lab-inner { grid-template-columns: 1fr; }
+      .lab-num-grid { grid-template-columns: repeat(2,1fr); min-height: 300px; }
+      .vision-pillars { grid-template-columns: 1fr 1fr; }
+      .contact-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .form-row { grid-template-columns: 1fr; }
+      nav { padding: 1.2rem 1.5rem; }
+      .nav-links { gap: 1rem; flex-wrap: wrap; }
+      section { padding: 5rem 1.5rem; }
+      .curriculum-two-col { grid-template-columns: 1fr; }
+      .offer-grid { grid-template-columns: 1fr; }
+      .offerings-grid { grid-template-columns: 1fr; }
+      .products-grid { grid-template-columns: 1fr; }
+      .garden-stats { flex-direction: column; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV with logo space and shop button -->
+<nav>
+  <a href="#hero" class="nav-logo">
+    <span class="logo-placeholder"></span>
+    Amritavana
+  </a>
+  <ul class="nav-links">
+    <li><a href="#school-section">Schools</a></li>
+    <li><a href="#residency-section">Residencies</a></li>
+    <li><a href="#corporate-section">Corporate</a></li>
+    <li><a href="#shop-section" class="shop-nav-btn">SHOP</a></li>
+    <li><a href="#contact">Visit Us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO (preserved) -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-texture"></div>
+  <div class="hero-leaf-left">🌿</div>
+  <div class="hero-leaf-right">🌿</div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Herbs &nbsp;·&nbsp; Permaculture &nbsp;·&nbsp; Wellness</p>
+    <h1 class="hero-title">Amritavana</h1>
+    <p class="hero-subtitle">Living in Harmony with Nature</p>
+    <div class="hero-divider"></div>
+    <p class="hero-tagline">"The Wisdom of Nature"</p>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- CLICKABLE IMAGE CARDS (new) -->
+<section id="explore-cards">
+  <div class="pillars-header reveal">
+    <p class="section-label">Explore Our Offerings</p>
+    <h2 class="section-title">Three Ways to Connect</h2>
+  </div>
+  <div class="cards-grid">
+    <!-- School Card -->
+    <a href="#school-section" class="explore-card reveal">
+      <div class="card-image" style="background-image: linear-gradient(135deg, var(--moss), var(--sage)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%232d4a2d%22/%3E%3Ccircle cx=%2250%22 cy=%2240%22 r=%2220%22 fill=%22%236b8f5e%22/%3E%3C/svg%3E'); background-blend-mode: overlay;">
+        <div style="position: absolute; bottom: 10px; right: 10px; color: white; font-size: 2rem;">🌿</div>
+      </div>
+      <div class="card-content">
+        <div class="card-tag">For Educators</div>
+        <h3 class="card-title">Schools</h3>
+        <p class="card-desc">Curriculum-integrated programs, immunity garden visits, and hands-on permaculture learning for all grades.</p>
+        <div class="card-link">Explore School Programs <span>→</span></div>
+      </div>
+    </a>
+    <!-- Residency Card -->
+    <a href="#residency-section" class="explore-card reveal reveal-delay-1">
+      <div class="card-image" style="background-image: linear-gradient(135deg, var(--earth), var(--sage)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%237a5c3f%22/%3E%3Ccircle cx=%2230%22 cy=%2230%22 r=%2215%22 fill=%22%236b8f5e%22/%3E%3C/svg%3E'); background-blend-mode: overlay;">
+        <div style="position: absolute; bottom: 10px; right: 10px; color: white; font-size: 2rem;">🏡</div>
+      </div>
+      <div class="card-content">
+        <div class="card-tag">For Homeowners</div>
+        <h3 class="card-title">Residencies</h3>
+        <p class="card-desc">Personal herb gardens, edible landscapes, and permaculture designs — from balconies to private estates.</p>
+        <div class="card-link">Design Your Garden <span>→</span></div>
+      </div>
+    </a>
+    <!-- Corporate Card -->
+    <a href="#corporate-section" class="explore-card reveal reveal-delay-2">
+      <div class="card-image" style="background-image: linear-gradient(135deg, var(--gold), var(--earth)), url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Crect width=%22100%22 height=%22100%22 fill=%22%23c4a45a%22/%3E%3Ccircle cx=%2270%22 cy=%2250%22 r=%2220%22 fill=%22%237a5c3f%22/%3E%3C/svg%3E'); background-blend-mode: overlay;">
+        <div style="position: absolute; bottom: 10px; right: 10px; color: white; font-size: 2rem;">🎁</div>
+      </div>
+      <div class="card-content">
+        <div class="card-tag">For Organizations</div>
+        <h3 class="card-title">Corporate</h3>
+        <p class="card-desc">Eco-conscious hampers, wellness gardens, and sustainability initiatives rooted in nature's intelligence.</p>
+        <div class="card-link">View Corporate Offerings <span>→</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- SCHOOL SECTION (full curriculum from PDF) -->
+<section id="school-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="reveal">
+      <p class="section-label">For All Grades</p>
+      <h2 class="section-title">Living Classroom & Curriculum</h2>
+    </div>
+
+    <!-- 2-Acre Immunity Garden stats -->
+    <div class="garden-stats reveal">
+      <div class="stat-item"><h4>2 Acres</h4> <span>Immunity Garden</span></div>
+      <div class="stat-item"><h4>600+</h4> <span>Medicinal Herbs</span></div>
+      <div class="stat-item"><h4>Annual Visits</h4> <span>Projects & Updates</span></div>
+    </div>
+
+    <!-- Curriculum 1: Science / Geography -->
+    <div class="curriculum-two-col reveal">
+      <div class="curriculum-block">
+        <div class="block-sub">Curriculum 1 · Science & Geography</div>
+        <h3 class="block-title">Ecosystem Explorers</h3>
+        <ul class="pillar-items" style="margin-top: 1rem;">
+          <li>Soil microbiome experiments</li>
+          <li>Composting & carbon cycle</li>
+          <li>Native vs hybrid plant study</li>
+          <li>Pollinator tracking</li>
+          <li>Local ecosystem mapping (Geography)</li>
+          <li>Water cycle observation in garden</li>
+        </ul>
+      </div>
+      <div class="curriculum-block">
+        <div class="block-sub">Project Outcome</div>
+        <h3 class="block-title">Design a Mini-Permaculture Patch</h3>
+        <p style="color: #666; line-height: 1.8;">Students design and implement a small permaculture plot inside their campus, applying systems thinking.</p>
+      </div>
+    </div>
+
+    <!-- Curriculum 2: Biology / Home Science -->
+    <div class="curriculum-two-col reveal reveal-delay-1">
+      <div class="curriculum-block">
+        <div class="block-sub">Curriculum 2 · Empowering Health</div>
+        <h3 class="block-title">Immunity Garden Integration</h3>
+        <ul class="pillar-items" style="margin-top: 1rem;">
+          <li>Biology: Plant compounds & immunity</li>
+          <li>Traditional medicinal systems</li>
+          <li>Simple herbal extraction demos</li>
+          <li>Home Science: Preparing herbal teas</li>
+          <li>Immunity booster recipes</li>
+        </ul>
+      </div>
+      <div class="curriculum-block">
+        <div class="block-sub">Final Project</div>
+        <h3 class="block-title">"Grow Your Own Immunity Kit"</h3>
+        <p style="color: #666; line-height: 1.8;">Each student cultivates a small kit of immune-supporting herbs to take home.</p>
+      </div>
+    </div>
+
+    <!-- School Contact Form -->
+    <div class="school-contact-form reveal reveal-delay-2">
+      <p class="section-label" style="color: var(--moss);">Let's Connect</p>
+      <h3 style="font-family: 'Cormorant Garamond'; font-size: 1.8rem; color: var(--moss); margin-bottom: 2rem;">Inquire for Your School</h3>
+      <form onsubmit="event.preventDefault(); alert('Thank you! We will contact you soon.');">
+        <div class="form-row">
+          <div class="form-group">
+            <label style="color: var(--moss);">School Name</label>
+            <input type="text" placeholder="e.g., Green Valley School" style="background: white; color: var(--charcoal); border-color: var(--sage);" required>
+          </div>
+          <div class="form-group">
+            <label style="color: var(--moss);">Email</label>
+            <input type="email" placeholder="principal@school.edu" style="background: white; color: var(--charcoal); border-color: var(--sage);" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label style="color: var(--moss);">Phone</label>
+            <input type="tel" placeholder="+91 98765 43210" style="background: white; color: var(--charcoal); border-color: var(--sage);">
+          </div>
+          <div class="form-group">
+            <label style="color: var(--moss);">City / Address</label>
+            <input type="text" placeholder="Bengaluru, Karnataka" style="background: white; color: var(--charcoal); border-color: var(--sage);">
+          </div>
+        </div>
+        <button type="submit" class="form-submit" style="background: var(--gold); color: var(--moss);">Send School Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- RESIDENCY SECTION (from PDF) -->
+<section id="residency-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="reveal">
+      <p class="section-label">Bringing the Wisdom of Nature Home</p>
+      <h2 class="section-title">Residencies</h2>
+      <p class="section-body" style="max-width: 700px;">We design personalized herb gardens and edible landscapes — from urban balconies to private estates. Rooted in permaculture principles.</p>
+    </div>
+
+    <div class="offer-grid reveal">
+      <div class="offer-item"><h4>Balcony Immunity Gardens</h4><p>Compact, elegant herbal ecosystems for urban homes.</p></div>
+      <div class="offer-item"><h4>Terrace & Rooftop Edible Gardens</h4><p>Seasonal vegetables, culinary herbs, medicinal plants.</p></div>
+      <div class="offer-item"><h4>Backyard Wellness Gardens</h4><p>Biodiversity, aesthetics, and utility combined.</p></div>
+      <div class="offer-item"><h4>Estate-Scale Permaculture</h4><p>Self-sustaining ecosystems with fruit trees, water systems.</p></div>
+    </div>
+
+    <div style="background: var(--parchment); padding: 2.5rem; margin-top: 2rem;" class="reveal reveal-delay-1">
+      <h3 style="font-family: 'Cormorant Garamond'; font-size: 1.8rem; color: var(--moss);">Our Approach</h3>
+      <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 1.5rem; margin-top: 1.5rem;">
+        <div>🌱 Designed for your climate & lifestyle</div>
+        <div>🌿 100% natural growing systems</div>
+        <div>🪴 Soil regeneration & biodiversity focus</div>
+        <div>💧 Low-maintenance, high-yield planning</div>
+      </div>
+      <a href="#contact" class="lab-cta" style="margin-top: 2rem; display: inline-block;">Request a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- CORPORATE SECTION (from PDF) -->
+<section id="corporate-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="reveal">
+      <p class="section-label">Thoughtful Gifting. Rooted in Nature.</p>
+      <h2 class="section-title">Corporate</h2>
+      <p class="section-body" style="max-width: 700px;">Eco-conscious herbal gift hampers that reflect care — for people and the planet. Wellness, sustainability, mindful living.</p>
+    </div>
+
+    <div class="offerings-grid reveal">
+      <div class="offering"><h4>Herbal Wellness Hampers</h4><p>Immunity blends, medicinal herbs, natural teas.</p></div>
+      <div class="offering"><h4>Festive & Seasonal Collections</h4><p>Curated boxes aligned with celebrations.</p></div>
+      <div class="offering"><h4>Custom Branded Hampers</h4><p>Personalized packaging with your identity.</p></div>
+      <div class="offering"><h4>Sustainable Packaging</h4><p>Plastic-free, reusable, biodegradable.</p></div>
+    </div>
+
+    <div style="background: var(--cream); padding: 2.5rem; margin-top: 2rem;" class="reveal reveal-delay-1">
+      <h3 style="font-family: 'Cormorant Garamond'; font-size: 1.8rem; color: var(--moss);">Why It Matters</h3>
+      <div style="display: grid; grid-template-columns: repeat(2,1fr); gap: 1rem; margin: 1.5rem 0;">
+        <div>✨ Promotes employee & client wellness</div>
+        <div>🌍 Reflects ESG & sustainability values</div>
+        <div>🌿 Supports conscious sourcing</div>
+        <div>🎁 Memorable, purpose-driven gifting</div>
+      </div>
+      <a href="#contact" class="lab-cta" style="background: var(--gold);">Inquire About Corporate Gifting</a>
+    </div>
+  </div>
+</section>
+
+<!-- SHOP SECTION (WhatsApp catalog) -->
+<section id="shop-section">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="reveal">
+      <p class="section-label">From Our Garden to You</p>
+      <h2 class="section-title">Herbal Shop</h2>
+      <p class="section-body">Each product crafted from herbs grown in our 2-acre immunity garden. Click to order via WhatsApp.</p>
+    </div>
+
+    <div class="products-grid">
+      <!-- Product 1 -->
+      <div class="product-card reveal">
+        <div class="product-icon">🌼</div>
+        <h3 class="product-name">Immunity Tea Blend</h3>
+        <p style="color: #666; font-size: 0.9rem;">Tulsi, Giloy, Ashwagandha</p>
+        <div class="product-price">₹350</div>
+        <a href="https://wa.me/919000000000?text=Hi%2C%20I'd%20like%20to%20order%20Immunity%20Tea%20Blend%20(₹350)" target="_blank" class="whatsapp-btn">Order via WhatsApp</a>
+      </div>
+      <!-- Product 2 -->
+      <div class="product-card reveal reveal-delay-1">
+        <div class="product-icon">🌿</div>
+        <h3 class="product-name">Herbal Gift Hamper</h3>
+        <p style="color: #666; font-size: 0.9rem;">3 teas + honey + herbal salts</p>
+        <div class="product-price">₹1,250</div>
+        <a href="https://wa.me/919000000000?text=Hi%2C%20I'd%20like%20to%20order%20Herbal%20Gift%20Hamper%20(₹1250)" target="_blank" class="whatsapp-btn">Order via WhatsApp</a>
+      </div>
+      <!-- Product 3 -->
+      <div class="product-card reveal reveal-delay-2">
+        <div class="product-icon">🌱</div>
+        <h3 class="product-name">Grow Your Immunity Kit</h3>
+        <p style="color: #666; font-size: 0.9rem;">Seeds + pots + herbal guide</p>
+        <div class="product-price">₹750</div>
+        <a href="https://wa.me/919000000000?text=Hi%2C%20I'd%20like%20to%20order%20Grow%20Your%20Immunity%20Kit%20(₹750)" target="_blank" class="whatsapp-btn">Order via WhatsApp</a>
+      </div>
+    </div>
+    <p style="text-align: center; margin-top: 2rem; color: var(--sage); font-size: 0.8rem; letter-spacing: 0.1em;">📲 All orders are taken via WhatsApp. We'll confirm availability and delivery.</p>
+  </div>
+</section>
+
+<!-- LIVING LAB (preserved) -->
+<section id="lab">
+  <div class="lab-inner">
+    <div class="lab-visual">
+      <div class="lab-pattern"></div>
+      <div class="lab-num-grid">
+        <div class="lab-stat"><span class="lab-stat-unit">Area</span><span class="lab-stat-num">2</span><span class="lab-stat-label">Acres of Immunity Garden</span></div>
+        <div class="lab-stat"><span class="lab-stat-unit">Herbs</span><span class="lab-stat-num">600+</span><span class="lab-stat-label">Medicinal Plant Species</span></div>
+        <div class="lab-stat"><span class="lab-stat-unit">Location</span><span class="lab-stat-num" style="font-size:1.5rem;">STRR</span><span class="lab-stat-label">Near Hoskote, Bengaluru</span></div>
+        <div class="lab-stat"><span class="lab-stat-unit">Purpose</span><span class="lab-stat-num" style="font-size:1.5rem;">Live</span><span class="lab-stat-label">Living Laboratory</span></div>
+      </div>
+    </div>
+    <div class="lab-content reveal">
+      <p class="section-label">Our Living Laboratory</p>
+      <h2 class="section-title" style="color:var(--parchment);">Where Ancient<br>Wisdom Grows</h2>
+      <p class="section-body">A two-acre sanctuary near Hoskote where biodiversity and traditional herbal knowledge converge. Every plant carries a story — of healing, of resilience.</p>
+      <a href="#contact" class="lab-cta">Plan Your Visit</a>
+    </div>
+  </div>
+</section>
+
+<!-- VISION (preserved) -->
+<section id="vision">
+  <div class="vision-bg-text">Earth</div>
+  <div class="vision-inner">
+    <p class="section-label reveal">Our Vision</p>
+    <h2 class="vision-quote reveal reveal-delay-1">"Restoring Earth.<br>Nurturing Minds."</h2>
+    <p class="section-body" style="margin:0 auto;text-align:center;color:#666;" class="reveal reveal-delay-2">We believe that healing the earth and healing ourselves are the same act.</p>
+    <div class="vision-pillars">
+      <div class="vision-pillar reveal"><div class="vision-pillar-icon">🛡️</div><h3 class="vision-pillar-title">Empowering Health</h3><p class="vision-pillar-text">Reconnecting communities with natural immunity.</p></div>
+      <div class="vision-pillar reveal reveal-delay-1"><div class="vision-pillar-icon">🌿</div><h3 class="vision-pillar-title">Natural Immunity</h3><p class="vision-pillar-text">600+ medicinal herbs cultivated.</p></div>
+      <div class="vision-pillar reveal reveal-delay-2"><div class="vision-pillar-icon">🌍</div><h3 class="vision-pillar-title">Biodiversity</h3><p class="vision-pillar-text">Permaculture restoring ecological balance.</p></div>
+      <div class="vision-pillar reveal reveal-delay-3"><div class="vision-pillar-icon">📚</div><h3 class="vision-pillar-title">Environmental Education</h3><p class="vision-pillar-text">Living classrooms for future stewards.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT (preserved) -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left reveal">
+      <p class="section-label">Visit &amp; Connect</p>
+      <h2 class="section-title" style="color:var(--parchment);">Come Walk<br>With Us</h2>
+      <p class="section-body">Step into the garden. Meet the herbs. Experience what two acres of living knowledge feels like.</p>
+      <a href="#" class="contact-visit">Book a Garden Visit</a>
+      <div class="contact-location"><strong>Location</strong>Near STRR, Hoskote, Bengaluru — Karnataka, India</div>
+      <div class="contact-map"><div class="map-pin"></div>Amritavana Living Laboratory · Hoskote</div>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <p class="section-label" style="color:var(--sage);">Send an Inquiry</p>
+      <form onsubmit="submitForm(event)">
+        <div class="form-row"><div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name" required></div><div class="form-group"><label>Email</label><input type="email" placeholder="you@email.com" required></div></div>
+        <div class="form-row"><div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 00000 00000"></div><div class="form-group"><label>I Am A…</label><select><option value="">Select type</option><option>School / Educator</option><option>Homeowner / Resident</option><option>Corporate Organisation</option></select></div></div>
+        <div class="form-group"><label>Interest</label><select><option value="">What brings you here?</option><option>School Curriculum Programme</option><option>Residential Garden Design</option><option>Corporate Wellness / Gifting</option></select></div>
+        <div class="form-group"><label>Message</label><textarea placeholder="Tell us about your vision or questions…"></textarea></div>
+        <button type="submit" class="form-submit">Send Inquiry</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">Amritavana</div>
+    <div class="footer-tagline">Herbs · Permaculture · Wellness</div>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#school-section">Schools</a></li>
+    <li><a href="#residency-section">Residencies</a></li>
+    <li><a href="#corporate-section">Corporate</a></li>
+    <li><a href="#shop-section">Shop</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div style="font-size:0.65rem;color:rgba(245,240,232,0.2);letter-spacing:0.1em;">© 2025 Amritavana. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // Parallax
+  window.addEventListener('scroll', () => {
+    const hero = document.getElementById('hero');
+    const scrolled = window.pageYOffset;
+    if (hero) {
+      document.querySelectorAll('.hero-leaf-left, .hero-leaf-right').forEach(l => {
+        l.style.transform = `translateY(${scrolled * 0.3}px)`;
+      });
+    }
+  });
+
+  // Form submit simulation
+  function submitForm(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.form-submit');
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = 'var(--sage)';
+    setTimeout(() => {
+      btn.textContent = 'Send Inquiry';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+</script>
+</body>
+</html>
